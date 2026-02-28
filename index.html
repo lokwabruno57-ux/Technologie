@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css/main.css">
+<title>TechNova Premium</title>
+
+</head>
+
+<body>
+
+<nav>
+<h1>TechNova</h1>
+
+<ul id="nav-items">
+<li>Accueil</li>
+<li>Services</li>
+<li>À propos</li>
+<li>Contact</li>
+</ul>
+
+<div class="hamburger" onclick="toggleSidebar()">
+<div></div>
+<div></div>
+<div></div>
+</div>
+</nav>
+
+<!-- Sidebar vertical -->
+<div class="sidebar" id="sidebar">
+<ul>
+<li>Accueil</li>
+<li>Services</li>
+<li>À propos</li>
+<li>Contact</li>
+</ul>
+</div>
+
+<section class="hero" id="hero">
+<div class="hero-text">
+<h2>Développez votre présence digitale</h2>
+<p>Une personne, un ordinateur, une idée… et nous transformons cela en projet web professionnel.</p>
+<button onclick="window.location.href='inscription.html'"><a href="subpage.html">S'inscrire</a></button>
+</div>
+
+<img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c"
+alt="Personne utilisant un ordinateur">
+</section>
+
+<footer>
+<p>© 2026 TechNova | Site web créé par <strong>Ingénieur EKUKWATULA LOKWA</strong></p>
+</footer>
+
+<script>
+// Toggle sidebar
+function toggleSidebar(){
+    const sidebar = document.getElementById("sidebar");
+    sidebar.classList.toggle("active");
+}
+
+// Navbar active link
+const navItems = document.querySelectorAll('#nav-items li');
+navItems.forEach(item=>{
+    item.addEventListener('click', ()=>{
+        navItems.forEach(i=>i.classList.remove('active'));
+        item.classList.add('active');
+    });
+});
+
+// Hero animation
+const hero = document.getElementById('hero');
+window.addEventListener('scroll', ()=>{
+    const pos = hero.getBoundingClientRect().top;
+    if(pos < window.innerHeight - 100){
+        hero.classList.add('show');
+    }
+});
+</script>
+
+</body>
+</html>

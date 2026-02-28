@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscription - TechNova</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    background:linear-gradient(to bottom, #0f172a, #020617);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    background:#111;
+    padding:50px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.7);
+    width:400px;
+    max-width:90%;
+}
+
+.container h2{
+    text-align:center;
+    margin-bottom:30px;
+    font-size:32px;
+    background:linear-gradient(90deg,#38bdf8,#0ea5e9);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+input{
+    padding:12px 15px;
+    border:none;
+    border-radius:10px;
+    background:#0f172a;
+    color:white;
+    font-size:16px;
+}
+
+input:focus{
+    outline:none;
+    box-shadow:0 0 10px #38bdf8;
+}
+
+button{
+    padding:15px;
+    border:none;
+    border-radius:25px;
+    background:#38bdf8;
+    color:#0f172a;
+    font-weight:bold;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px #38bdf8;
+}
+
+p.login-link{
+    text-align:center;
+    margin-top:10px;
+    font-size:14px;
+    opacity:0.8;
+}
+
+p.login-link a{
+    color:#38bdf8;
+    text-decoration:none;
+}
+
+p.login-link a:hover{
+    text-decoration:underline;
+}
+
+/* Responsive */
+@media(max-width:500px){
+    .container{
+        padding:30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Créer un compte</h2>
+
+<form id="signupForm">
+<input type="text" id="name" placeholder="Nom complet" required>
+<input type="email" id="email" placeholder="Email" required>
+<input type="password" id="password" placeholder="Mot de passe" required>
+<input type="password" id="confirmPassword" placeholder="Confirmer le mot de passe" required>
+<button type="submit">Créer un compte</button>
+</form>
+
+<p class="login-link">Déjà inscrit ? <a href="index.html">Se connecter</a></p>
+</div>
+
+<script>
+document.getElementById('signupForm').addEventListener('submit', function(e){
+    e.preventDefault(); // empêche le rechargement
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+
+    if(!name || !email || !password || !confirmPassword){
+        alert("Veuillez remplir tous les champs !");
+        return;
+    }
+
+    if(password !== confirmPassword){
+        alert("Les mots de passe ne correspondent pas !");
+        return;
+    }
+
+    // Pour l'instant juste un message de succès
+    alert(`Félicitations ${name}, votre compte a été créé !`);
+    // Redirection possible vers le site principal
+    window.location.href = "index.html";
+});
+</script>
+
+</body>
+</html>
